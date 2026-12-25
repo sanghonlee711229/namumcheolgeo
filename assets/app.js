@@ -47,20 +47,66 @@
     });
   }
 
-  /* ── 3. 상담 폼: Formspree 엔드포인트가 비어 있으면 폴백 안내 ────────── */
+  /* ── 3. 상담 폼: Formspree AJAX 전송 (성공 카드 / 실패 시 전화 폴백) ─── */
   var form = document.getElementById('consultForm');
   if (form) {
     var fallback = document.getElementById('formFallback');
+    var success = document.getElementById('formSuccess');
+    var submitBtn = form.querySelector('button[type="submit"]');
+    var submitHTML = submitBtn ? submitBtn.innerHTML : '';
+    var sending = false;
+
+    var showNotice = function (box) {
+      if (!box) return;
+      box.hidden = false;
+      if (box.scrollIntoView) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (box.focus) box.focus({ preventScroll: true });
+    };
+
     form.addEventListener('submit', function (e) {
       var action = (form.getAttribute('action') || '').trim();
       if (!action || action === '#') {
+        /* 엔드포인트가 비어 있으면 전송하지 않고 전화·문자 안내 */
         e.preventDefault();
-        if (fallback) {
-          fallback.hidden = false;
-          fallback.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          fallback.focus && fallback.focus({ preventScroll: true });
-        }
+        showNotice(fallback);
+        return;
       }
+      if (sending) { e.preventDefault(); return; }
+      /* fetch/FormData가 없는 구형 브라우저는 기본 POST 전송을 그대로 사용 */
+      if (!window.fetch || !window.FormData) return;
+      e.preventDefault();
+      if (fallback) fallback.hidden = true;
+      if (success) success.hidden = true;
+      sending = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = '접수 중…';
+      }
+
+      fetch(action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json().catch(function () { return {}; });
+        })
+        .then(function () {
+          form.reset();
+          form.classList.add('is-sent');
+          showNotice(success);
+        })
+        .catch(function () {
+          showNotice(fallback);
+        })
+        .then(function () {
+          sending = false;
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = submitHTML;
+          }
+        });
     });
   }
 

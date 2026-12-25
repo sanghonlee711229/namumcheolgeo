@@ -18,7 +18,7 @@
 | `board.html` | 관리자 시공 사례 · 공지 게시판 (카테고리 필터 · 카드/리스트 보기 · 상세 모달) |
 | `data/posts.json` | 게시판 글 데이터 (시공 사례 3건 + 공지 2건 + 지원금 소식 2건) |
 | `assets/styles.css` | 공통 스타일 (네이비 · 골드 브랜드, 모바일 햄버거 메뉴, 시공 전/후 비교 카드 포함) |
-| `assets/app.js` | 메뉴 토글, 게시판 렌더링·필터·모달(전/후 비교 포함), 상담 폼 폴백 |
+| `assets/app.js` | 메뉴 토글, 게시판 렌더링·필터·모달(전/후 비교 포함), 상담 폼 Formspree 전송 |
 | `assets/images/case-*-before.jpg`, `case-*-after.jpg` | 실제 시공 전 / 후 사진 6장 (기존 nanumcheolgeo.co.kr 사진 회수) |
 | `assets/images/*.svg` | 공지·지원금 게시글용 플레이스홀더 이미지 |
 | `assets/og-image.png` | OpenGraph · Twitter 대표 이미지 (1200×630) |
@@ -56,10 +56,12 @@
 
 ## 연동·확정 시 교체할 자리
 
-- **이메일**: 아직 미정입니다. 푸터 연락처와 메인 상담 섹션에 주석 처리된 한 줄(`<!-- <li>...mailto:이메일주소...</li> -->`)을 풀고 주소만 교체하면 됩니다. (`contact@goldrealty.com`은 사용하지 않음)
+- **이메일**: 아직 미정입니다. 푸터 연락처와 메인 상담 섹션에 주석 처리된 한 줄(`<!-- <li>...mailto:이메일주소...</li> -->`)을 풀고 주소만 교체하면 됩니다. (기존 타 업체 이메일 주소는 사용하지 않음)
 - **사업자 정보**: 푸터 하단에 반영 완료 — 상호 나눔철거 · 대표 정세완 · 업태 건설업 · 종목 철거, 인테리어 · 사업자등록번호 843-36-00842 · 주소 서울시 중구 동호로11마길 312 202호(신당동) · `© 2026 나눔철거`.
-- **상담 폼(Formspree)**: `index.html`의 `<form id="consultForm" action="">`에 formspree.io 무료 플랜 엔드포인트(`https://formspree.io/f/XXXXXXXX`)를 넣으면
-  바로 전송됩니다. 비어 있는 동안에는 전송 대신 전화·문자 안내 카드가 표시됩니다.
+- **상담 폼(Formspree)**: `index.html`의 `<form id="consultForm" action="https://formspree.io/f/mdezyazl" method="POST">`로 연동 완료.
+  `assets/app.js`가 `fetch` + `Accept: application/json`으로 AJAX 전송하며, 성공 시 "접수 완료! 빠르게 연락드리겠습니다" 카드를,
+  실패 시 전화 `010-2368-6857`·문자 폴백 안내를 표시합니다. 스크립트가 없는 환경에서는 기본 POST로 전송됩니다.
+  (스팸 방지용 `_gotcha` 허니팟 필드 포함)
 - **티스토리 블로그**: 메인 `#blog` 섹션의 가이드 카드 3개와 `블로그 전체 글 보기` 버튼을 블로그 주소·최신 글로 교체합니다.
 - **도메인(nanumcheolgeo.co.kr) 연결 시**:
   1. 저장소에 `CNAME` 파일(`nanumcheolgeo.co.kr`)을 추가하고 DNS를 GitHub Pages로 연결합니다.

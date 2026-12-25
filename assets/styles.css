@@ -1054,6 +1054,39 @@ section[id], div[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
 }
 .form-fallback strong { display: block; margin-bottom: 4px; color: #3F3008; }
 .form-fallback a { color: var(--navy-800); font-weight: 800; text-decoration: underline; }
+.form-success {
+  margin-top: 4px;
+  padding: 26px 20px 24px;
+  border-radius: 12px;
+  background: #EEF6EE;
+  border: 1px solid #B6D5B6;
+  color: #1E4620;
+  font-size: 14.5px;
+  line-height: 1.7;
+  text-align: center;
+}
+.form-success-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  background: #2E7D32;
+  color: #fff;
+}
+.form-success-ico .ico { width: 26px; height: 26px; }
+.form-success strong { display: block; margin-bottom: 6px; font-size: 19px; font-weight: 800; color: #173D1A; }
+.form-success p { margin: 0; }
+.form-success a { color: var(--navy-800); font-weight: 800; text-decoration: underline; }
+/* 접수 완료 후에는 입력 필드와 버튼을 숨기고 완료 카드만 보여줍니다 */
+#consultForm.is-sent > .form-row,
+#consultForm.is-sent > .field,
+#consultForm.is-sent > .consent,
+#consultForm.is-sent > button[type="submit"],
+#consultForm.is-sent > .form-fallback,
+#consultForm.is-sent > .form-note { display: none; }
 
 /* ── 하위 페이지 공통 블록 ───────────────────────────────────────────── */
 .prose-block { max-width: 860px; }
