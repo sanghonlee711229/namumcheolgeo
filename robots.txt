@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nanumcheolgeo.co.kr/sitemap.xml
+Sitemap: https://sanghonlee711229.github.io/nanumcheolgeo/sitemap.xml

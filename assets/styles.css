@@ -763,6 +763,30 @@ section[id], div[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
 .post-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
 .post-card:hover .post-thumb img { transform: scale(1.03); }
 
+/* 시공 전 · 후 비교 썸네일 */
+.post-thumb--ba .ba-pair { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; }
+.ba-item { position: relative; display: block; overflow: hidden; background: var(--navy-800); }
+.ba-item + .ba-item { border-left: 2px solid rgba(255, 255, 255, 0.9); }
+.ba-item img { width: 100%; height: 100%; object-fit: cover; }
+.post-card:hover .post-thumb--ba .ba-item img { transform: scale(1.04); }
+.ba-tag {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(11, 26, 52, 0.84);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+  backdrop-filter: blur(3px);
+}
+.ba-tag--after { left: auto; right: 8px; background: var(--gold); color: var(--navy-900); }
+
 .post-cat {
   position: absolute;
   left: 14px;
@@ -1236,6 +1260,11 @@ section[id], div[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
 .modal-hero { position: relative; aspect-ratio: 16 / 10; background: var(--navy-800); overflow: hidden; }
 .modal-hero img { width: 100%; height: 100%; object-fit: cover; }
 .modal-hero .post-cat { left: 20px; top: 20px; }
+.modal-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 2px 0 20px; }
+.modal-compare[hidden] { display: none; }
+.modal-compare-item { position: relative; margin: 0; border-radius: var(--radius-sm); overflow: hidden; background: var(--navy-800); aspect-ratio: 4 / 3; }
+.modal-compare-item img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.modal-compare-item figcaption { position: absolute; left: 0; right: 0; bottom: 0; height: 0; }
 .modal-body { padding: 26px 30px 32px; }
 .modal-body h2 { margin: 0 0 12px; font-size: clamp(22px, 2.8vw, 29px); font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; }
 .modal-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }

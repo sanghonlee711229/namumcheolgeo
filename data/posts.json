@@ -1,8 +1,13 @@
 {
   "site": "나눔철거",
   "updated": "2026-12-25",
-  "note": "관리자(이상헌)가 직접 등록하는 시공 사례·공지 게시판 데이터입니다. 새 글을 추가할 때 posts 배열 맨 위에 항목을 넣고 order를 조정하면 게시판과 메인 미리보기에 반영됩니다. image 경로에 실제 시공 전/후 사진을 넣으면 현재 SVG 플레이스홀더 대신 표시됩니다.",
-  "categories": ["전체", "시공사례", "공지", "지원금 소식"],
+  "note": "관리자(이상헌)가 직접 등록하는 시공 사례·공지 게시판 데이터입니다. 새 글을 추가할 때 posts 배열 맨 위에 항목을 넣고 order를 조정하면 게시판과 메인 미리보기에 반영됩니다. 시공 사례는 image(대표=시공 후 사진)와 imageBefore(시공 전 사진)를 함께 넣으면 카드에 전/후 비교가 표시됩니다.",
+  "categories": [
+    "전체",
+    "시공사례",
+    "공지",
+    "지원금 소식"
+  ],
   "posts": [
     {
       "id": "case-myeongdong-office",
@@ -15,7 +20,8 @@
       "date": "",
       "order": 1,
       "featured": true,
-      "image": "assets/images/case-office.svg",
+      "imageBefore": "assets/images/case-myeongdong-before.jpg",
+      "image": "assets/images/case-myeongdong-after.jpg",
       "excerpt": "명동에 위치한 50평 대형 사무실의 철거 현장입니다. 고객님이 만족하실 만큼 깔끔한 마무리 청소까지 완료했습니다.",
       "highlights": [
         "50평 대형 사무실 철거",
@@ -40,7 +46,8 @@
       "date": "",
       "order": 2,
       "featured": true,
-      "image": "assets/images/case-cafe.svg",
+      "imageBefore": "assets/images/case-paju-cafe-before.jpg",
+      "image": "assets/images/case-paju-cafe-after.jpg",
       "excerpt": "희망리턴패키지 연계로 철거비 지원(평당 20만 원, 최대 600만 원)을 받아 분쟁 없이 깔끔하게 완료한 카페 20평 원상복구 현장입니다.",
       "highlights": [
         "20평 카페 원상복구",
@@ -65,7 +72,8 @@
       "date": "",
       "order": 3,
       "featured": true,
-      "image": "assets/images/case-restaurant.svg",
+      "imageBefore": "assets/images/case-hongdae-restaurant-before.jpg",
+      "image": "assets/images/case-hongdae-restaurant-after.jpg",
       "excerpt": "홍대에 위치한 14평 식당의 홀과 주방 내부를 원상복구했습니다. 2일 만에 철거와 폐기물 정리까지 마쳤습니다.",
       "highlights": [
         "14평 식당 원상복구",

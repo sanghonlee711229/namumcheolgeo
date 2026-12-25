@@ -3,6 +3,10 @@
 상가 철거 · 원상복구 · 업종별 인테리어 · 희망리턴패키지 지원금 안내를 담은 정적 웹사이트입니다.
 순수 HTML/CSS/JS로만 만들어져 GitHub Pages 등 어디에나 폴더째 올리면 그대로 동작합니다.
 
+- **라이브 미리보기 (GitHub Pages)**: https://sanghonlee711229.github.io/nanumcheolgeo/
+- 저장소: https://github.com/sanghonlee711229/nanumcheolgeo (`main`·`gh-pages` 두 브랜치 동일 내용, Pages는 `gh-pages` 루트에서 빌드)
+- `CNAME`(nanumcheolgeo.co.kr)은 아직 넣지 않았습니다. 도메인 연결은 사용자 최종 확인 후 진행합니다.
+
 ## 폴더 구성
 
 | 경로 | 설명 |
@@ -13,11 +17,32 @@
 | `interior.html` | 업종별 인테리어 · 철거+인테리어 패키지 상세 페이지 |
 | `board.html` | 관리자 시공 사례 · 공지 게시판 (카테고리 필터 · 카드/리스트 보기 · 상세 모달) |
 | `data/posts.json` | 게시판 글 데이터 (시공 사례 3건 + 공지 2건 + 지원금 소식 2건) |
-| `assets/styles.css` | 공통 스타일 (네이비 · 골드 브랜드, 모바일 햄버거 메뉴 포함) |
-| `assets/app.js` | 메뉴 토글, 게시판 렌더링·필터·모달, 상담 폼 폴백 |
-| `assets/images/*.svg` | 시공 사례·공지 플레이스홀더 이미지 (실제 사진으로 교체 예정) |
+| `assets/styles.css` | 공통 스타일 (네이비 · 골드 브랜드, 모바일 햄버거 메뉴, 시공 전/후 비교 카드 포함) |
+| `assets/app.js` | 메뉴 토글, 게시판 렌더링·필터·모달(전/후 비교 포함), 상담 폼 폴백 |
+| `assets/images/case-*-before.jpg`, `case-*-after.jpg` | 실제 시공 전 / 후 사진 6장 (기존 nanumcheolgeo.co.kr 사진 회수) |
+| `assets/images/*.svg` | 공지·지원금 게시글용 플레이스홀더 이미지 |
 | `assets/og-image.png` | OpenGraph · Twitter 대표 이미지 (1200×630) |
-| `sitemap.xml`, `robots.txt` | 검색엔진 등록용 |
+| `sitemap.xml`, `robots.txt` | 검색엔진 등록용 (현재 미리보기 기준 URL) |
+| `.nojekyll` | GitHub Pages에서 Jekyll 처리 없이 그대로 배포 |
+
+### 시공 사례 사진 (기존 사이트에서 회수)
+
+기존 https://nanumcheolgeo.co.kr/ 의 시공 사례 카드에서 내려받아 웹용으로 최적화(긴 변 1400px 이내, JPEG 품질 82, EXIF 회전 보정)했습니다.
+
+| 사례 | 시공 전 | 시공 후 (대표) |
+| --- | --- | --- |
+| 명동 사무실 50평 | `case-myeongdong-before.jpg` (235×419, 콜라주) | `case-myeongdong-after.jpg` (233×391, 콜라주) |
+| 파주 카페 20평 | `case-paju-cafe-before.jpg` (1400×1050) | `case-paju-cafe-after.jpg` (1400×1050) |
+| 홍대 식당 14평 | `case-hongdae-restaurant-before.jpg` (1050×1400) | `case-hongdae-restaurant-after.jpg` (1050×1400) |
+
+> 명동 사례 사진은 기존 사이트에 올라와 있던 콜라주 이미지 자체가 235×419 / 233×391px로 작아서 더 큰 원본은 없습니다.
+
+### 전/후 비교 표시 방식
+
+- `data/posts.json`의 시공 사례 글에 `"imageBefore"`(시공 전)와 `"image"`(대표 = 시공 후)를 함께 넣으면
+  카드 썸네일이 `시공 전 | 시공 후` 분할 비교로 렌더링됩니다.
+- 상세 모달은 상단 대표 이미지(시공 후) + 그 아래 `시공 전 / 시공 후` 2장 비교를 함께 보여줍니다.
+- `imageBefore`가 없는 글(공지·지원금 소식)은 기존처럼 단일 이미지로 표시됩니다.
 
 ## 새 시공 사례·공지 올리기
 
@@ -26,22 +51,23 @@
 3. 메인 페이지 미리보기는 `posts.json`을 읽어 빌드할 때 생성되므로, 메인에도 바로 반영하려면
    게시판 미리보기 카드 4개를 같은 내용으로 바꿔 주거나 빌드 스크립트를 다시 실행합니다.
    (`board.html`은 `data/posts.json`을 실시간으로 읽고, `file://`로 열 때를 대비해 같은 내용이 내장 폴백으로도 들어 있습니다.)
-4. 실제 시공 전/후 사진은 `assets/images/`에 넣고 `"image": "assets/images/파일명.jpg"`로 바꾸면
-   SVG 플레이스홀더 대신 표시됩니다.
+4. 실제 시공 전/후 사진은 `assets/images/`에 넣고 `"imageBefore": "assets/images/파일명-before.jpg"`,
+   `"image": "assets/images/파일명-after.jpg"`로 지정하면 비교 카드로 표시됩니다.
 
 ## 연동·확정 시 교체할 자리
 
-- **이메일**: 푸터 연락처와 메인 상담 섹션의 주석 처리된 한 줄을 풀고 주소만 교체합니다.
-- **사업자 정보**: 푸터 하단 주석(`[확정 시 기입]`)에 기존 사이트 표기(사업자등록번호 843-36-00842, 서울시 중구 동호로11마길 312 202호)를 메모해 두었습니다.
-  대표자 표기(정세완)는 기존 사이트 기준입니다.
+- **이메일**: 아직 미정입니다. 푸터 연락처와 메인 상담 섹션에 주석 처리된 한 줄(`<!-- <li>...mailto:이메일주소...</li> -->`)을 풀고 주소만 교체하면 됩니다. (`contact@goldrealty.com`은 사용하지 않음)
+- **사업자 정보**: 푸터 하단에 반영 완료 — 상호 나눔철거 · 대표 정세완 · 업태 건설업 · 종목 철거, 인테리어 · 사업자등록번호 843-36-00842 · 주소 서울시 중구 동호로11마길 312 202호(신당동) · `© 2026 나눔철거`.
 - **상담 폼(Formspree)**: `index.html`의 `<form id="consultForm" action="">`에 formspree.io 무료 플랜 엔드포인트(`https://formspree.io/f/XXXXXXXX`)를 넣으면
   바로 전송됩니다. 비어 있는 동안에는 전송 대신 전화·문자 안내 카드가 표시됩니다.
 - **티스토리 블로그**: 메인 `#blog` 섹션의 가이드 카드 3개와 `블로그 전체 글 보기` 버튼을 블로그 주소·최신 글로 교체합니다.
-- **시공 사례 사진**: 기존 사이트에 사진이 없어 도면 스타일 SVG로 자리를 잡아 두었습니다. 실제 시공 전/후 사진으로 교체가 필요합니다.
+- **도메인(nanumcheolgeo.co.kr) 연결 시**:
+  1. 저장소에 `CNAME` 파일(`nanumcheolgeo.co.kr`)을 추가하고 DNS를 GitHub Pages로 연결합니다.
+  2. 미리보기 기준으로 넣어 둔 `https://sanghonlee711229.github.io/nanumcheolgeo` 주소를 `https://nanumcheolgeo.co.kr`로 일괄 치환합니다.
+     (대상: 5개 HTML의 canonical·og:url·og:image·twitter:image·JSON-LD, `sitemap.xml`, `robots.txt`)
+  3. `main`·`gh-pages`에 반영 후 GitHub Pages가 `built` 되는지 확인합니다.
 
 ## 검색엔진 등록 (배포 후 할 일)
 
 - 구글 서치 콘솔 · 네이버 서치어드바이저 HTML 인증 태그를 `<head>`에 추가합니다.
-- `https://nanumcheolgeo.co.kr/sitemap.xml`을 제출합니다.
-
-> 이 폴더는 로컬 완성본입니다. GitHub 원격 저장소 생성·푸시와 라이브 도메인 전환은 아직 하지 않았습니다.
+- `sitemap.xml`을 제출합니다.

@@ -118,9 +118,17 @@
     var cat = esc(post.category || '공지');
     var title = esc(post.title || '');
     var excerpt = esc(post.excerpt || '');
-    var img = post.image
-      ? '<img src="' + esc(post.image) + '" alt="' + esc(post.title || '') + ' 이미지" width="800" height="520">'
-      : '';
+    var thumbClass = 'post-thumb';
+    var img = '';
+    if (post.imageBefore && post.image) {
+      thumbClass = 'post-thumb post-thumb--ba';
+      img = '<span class="ba-pair">' +
+        '<span class="ba-item"><img src="' + esc(post.imageBefore) + '" alt="' + esc((post.title || '') + ' 시공 전') + '" width="800" height="520"><span class="ba-tag">시공 전</span></span>' +
+        '<span class="ba-item"><img src="' + esc(post.image) + '" alt="' + esc((post.title || '') + ' 시공 후') + '" width="800" height="520"><span class="ba-tag ba-tag--after">시공 후</span></span>' +
+        '</span>';
+    } else if (post.image) {
+      img = '<img src="' + esc(post.image) + '" alt="' + esc(post.title || '') + ' 이미지" width="800" height="520">';
+    }
     var foot = '';
     if (post.date) foot = '<span class="post-date">' + esc(fmtDate(post.date)) + '</span>';
     else if (post.workType) foot = '<span class="post-date">' + esc(post.workType) + '</span>';
@@ -128,7 +136,7 @@
 
     return '' +
       '<article class="post-card" data-category="' + cat + '">' +
-        '<a class="post-thumb" href="board.html?post=' + id + '" data-post="' + id + '" aria-label="' + title + ' 상세 보기">' +
+        '<a class="' + thumbClass + '" href="board.html?post=' + id + '" data-post="' + id + '" aria-label="' + title + ' 상세 보기">' +
           img +
           '<span class="post-cat" data-cat="' + cat + '">' + cat + '</span>' +
         '</a>' +
@@ -231,6 +239,19 @@
       imgEl.hidden = false;
     } else {
       imgEl.hidden = true;
+    }
+
+    var compareEl = document.getElementById('modalCompare');
+    if (compareEl) {
+      if (post.imageBefore && post.image) {
+        var bImg = document.getElementById('modalBeforeImg');
+        var aImg = document.getElementById('modalAfterImg');
+        if (bImg) { bImg.src = post.imageBefore; bImg.alt = (post.title || '') + ' 시공 전'; }
+        if (aImg) { aImg.src = post.image; aImg.alt = (post.title || '') + ' 시공 후'; }
+        compareEl.hidden = false;
+      } else {
+        compareEl.hidden = true;
+      }
     }
 
     document.getElementById('modalTitle').textContent = post.title || '';
