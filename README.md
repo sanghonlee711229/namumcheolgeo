@@ -3,8 +3,8 @@
 상가 철거 · 원상복구 · 업종별 인테리어 · 희망리턴패키지 지원금 안내를 담은 정적 웹사이트입니다.
 순수 HTML/CSS/JS로만 만들어져 GitHub Pages 등 어디에나 폴더째 올리면 그대로 동작합니다.
 
-- **라이브 미리보기 (GitHub Pages)**: https://sanghonlee711229.github.io/nanumcheolgeo/
-- 저장소: https://github.com/sanghonlee711229/nanumcheolgeo (`main`·`gh-pages` 두 브랜치 동일 내용, Pages는 `gh-pages` 루트에서 빌드)
+- **라이브 미리보기 (GitHub Pages)**: https://sanghonlee711229.github.io/namumcheolgeo/
+- 저장소: https://github.com/sanghonlee711229/namumcheolgeo (`main`·`gh-pages` 두 브랜치 동일 내용, Pages는 `gh-pages` 루트에서 빌드). 저장소 이름이 `namumcheolgeo`(오타)로 생성되어 그대로 사용하며, 도메인 연결 시에는 저장소 이름과 무관하게 `nanumcheolgeo.co.kr`로 서비스됩니다.
 - `CNAME`(nanumcheolgeo.co.kr)은 아직 넣지 않았습니다. 도메인 연결은 사용자 최종 확인 후 진행합니다.
 
 ## 폴더 구성
@@ -63,7 +63,7 @@
 - **티스토리 블로그**: 메인 `#blog` 섹션의 가이드 카드 3개와 `블로그 전체 글 보기` 버튼을 블로그 주소·최신 글로 교체합니다.
 - **도메인(nanumcheolgeo.co.kr) 연결 시**:
   1. 저장소에 `CNAME` 파일(`nanumcheolgeo.co.kr`)을 추가하고 DNS를 GitHub Pages로 연결합니다.
-  2. 미리보기 기준으로 넣어 둔 `https://sanghonlee711229.github.io/nanumcheolgeo` 주소를 `https://nanumcheolgeo.co.kr`로 일괄 치환합니다.
+  2. 미리보기 기준으로 넣어 둔 `https://sanghonlee711229.github.io/namumcheolgeo` 주소를 `https://nanumcheolgeo.co.kr`로 일괄 치환합니다.
      (대상: 5개 HTML의 canonical·og:url·og:image·twitter:image·JSON-LD, `sitemap.xml`, `robots.txt`)
   3. `main`·`gh-pages`에 반영 후 GitHub Pages가 `built` 되는지 확인합니다.
 
