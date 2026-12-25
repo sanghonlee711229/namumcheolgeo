@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="홍대 식당 원상복구 14평 현장 — 실제 시공 사진 준비 중">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F2340"/>
+      <stop offset="1" stop-color="#22405F"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#E4C572" stroke-opacity="0.12" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="520" fill="url(#bg)"/>
+  <rect width="800" height="520" fill="url(#grid)"/>
+
+  <!-- 도면: 식당 홀 + 주방 -->
+  <g fill="none" stroke="#E4C572" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="96" y="128" width="608" height="256" rx="3"/>
+    <path d="M470 128v256" stroke-width="3"/>
+    <path d="M470 190v-30a30 30 0 0 1 30 30" stroke-width="2" opacity=".7"/>
+  </g>
+  <g fill="#E4C572" fill-opacity="0.15" stroke="#E4C572" stroke-width="2" stroke-linejoin="round">
+    <rect x="130" y="166" width="76" height="76" rx="3"/>
+    <rect x="240" y="166" width="76" height="76" rx="3"/>
+    <rect x="350" y="166" width="76" height="76" rx="3"/>
+    <rect x="130" y="276" width="76" height="76" rx="3"/>
+    <rect x="240" y="276" width="76" height="76" rx="3"/>
+    <rect x="350" y="276" width="76" height="76" rx="3"/>
+    <rect x="496" y="152" width="184" height="46" rx="3"/>
+    <rect x="496" y="298" width="184" height="46" rx="3"/>
+  </g>
+
+  <g stroke="#E4C572" stroke-opacity="0.75" stroke-width="1.5">
+    <path d="M96 408h608M96 400v16M704 400v16"/>
+  </g>
+  <text x="400" y="436" text-anchor="middle" fill="#E4C572" font-size="21" font-weight="700" font-family="'Noto Sans KR',sans-serif">14평 · 홀 / 주방 내부 원상복구</text>
+
+  <text x="704" y="100" text-anchor="end" fill="#E4C572" fill-opacity=".9" font-size="15" font-family="'Noto Sans KR',sans-serif">시공 사진 준비 중</text>
+
+  <g stroke="#E4C572" stroke-opacity=".55" stroke-width="2" fill="none">
+    <path d="M40 68V40h28M732 40h28v28M760 452v28h-28M68 480H40v-28"/>
+  </g>
+  <text x="704" y="470" text-anchor="end" fill="#9FB4D4" font-size="14" font-family="'Noto Sans KR',sans-serif">나눔철거 · 철거 현장 기록</text>
+</svg>

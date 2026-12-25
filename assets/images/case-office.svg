@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="명동 대형 사무실 철거 50평 현장 — 실제 시공 사진 준비 중">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0E2142"/>
+      <stop offset="1" stop-color="#1C3B69"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#E4C572" stroke-opacity="0.12" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="520" fill="url(#bg)"/>
+  <rect width="800" height="520" fill="url(#grid)"/>
+
+  <!-- 도면: 대형 오피스 + 회의실 2개 -->
+  <g fill="none" stroke="#E4C572" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="96" y="128" width="386" height="256" rx="3"/>
+    <rect x="482" y="128" width="222" height="122" rx="3"/>
+    <rect x="482" y="250" width="222" height="134" rx="3"/>
+    <path d="M482 190v-22a22 22 0 0 1 22 22" stroke-width="2" opacity=".7"/>
+    <path d="M482 322v-22a22 22 0 0 1 22 22" stroke-width="2" opacity=".7"/>
+  </g>
+  <g fill="#E4C572" fill-opacity="0.15" stroke="#E4C572" stroke-width="2" stroke-linejoin="round">
+    <rect x="132" y="168" width="120" height="58" rx="3"/>
+    <rect x="282" y="168" width="120" height="58" rx="3"/>
+    <rect x="132" y="268" width="120" height="58" rx="3"/>
+    <rect x="282" y="268" width="120" height="58" rx="3"/>
+    <rect x="508" y="160" width="170" height="42" rx="3"/>
+    <rect x="508" y="292" width="170" height="42" rx="3"/>
+  </g>
+
+  <!-- 치수선 -->
+  <g stroke="#E4C572" stroke-opacity="0.75" stroke-width="1.5">
+    <path d="M96 408h386M96 400v16M482 400v16"/>
+    <path d="M96 82v38"/>
+  </g>
+  <text x="289" y="436" text-anchor="middle" fill="#E4C572" font-size="21" font-weight="700" font-family="'Noto Sans KR',sans-serif">50평</text>
+
+  <text x="704" y="100" text-anchor="end" fill="#E4C572" fill-opacity=".9" font-size="15" font-family="'Noto Sans KR',sans-serif">시공 사진 준비 중</text>
+
+  <!-- 모서리 표시 -->
+  <g stroke="#E4C572" stroke-opacity=".55" stroke-width="2" fill="none">
+    <path d="M40 68V40h28M732 40h28v28M760 452v28h-28M68 480H40v-28"/>
+  </g>
+  <text x="704" y="470" text-anchor="end" fill="#9FB4D4" font-size="14" font-family="'Noto Sans KR',sans-serif">나눔철거 · 철거 현장 기록</text>
+</svg>

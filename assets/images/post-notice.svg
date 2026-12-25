@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="나눔철거 공지">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0C1D3A"/>
+      <stop offset="1" stop-color="#1A3863"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#E4C572" stroke-opacity="0.12" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="520" fill="url(#bg)"/>
+  <rect width="800" height="520" fill="url(#grid)"/>
+
+  <g transform="translate(300 150)" fill="none" stroke="#E4C572" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 78v56l36 18V44L28 62z"/>
+    <path d="M64 44l86-34v168l-86-34"/>
+    <path d="M92 152v34a14 14 0 0 0 14 14h10"/>
+    <path d="M120 62a40 40 0 0 1 0 60" stroke-width="3" opacity=".8"/>
+    <path d="M142 44a70 70 0 0 1 0 96" stroke-width="3" opacity=".5"/>
+  </g>
+
+  <text x="400" y="440" text-anchor="middle" fill="#FFFFFF" font-size="26" font-weight="700" font-family="'Noto Sans KR',sans-serif">나눔철거 공지사항</text>
+  <text x="400" y="472" text-anchor="middle" fill="#E4C572" fill-opacity=".9" font-size="15" font-family="'Noto Sans KR',sans-serif">NOTICE</text>
+
+  <g stroke="#E4C572" stroke-opacity=".55" stroke-width="2" fill="none">
+    <path d="M40 68V40h28M732 40h28v28M760 452v28h-28M68 480H40v-28"/>
+  </g>
+</svg>

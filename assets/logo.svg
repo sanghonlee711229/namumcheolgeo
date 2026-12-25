@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 44" width="120" height="44" role="img" aria-label="나눔철거">
+  <rect x="1" y="1" width="42" height="42" rx="11" fill="#0E2040" stroke="#C9A34E" stroke-width="2"/>
+  <path d="M8.5 22.5 22 10.8l13.5 11.7" fill="none" stroke="#E4C572" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M13 21.5V33h18V21.5" fill="none" stroke="#E4C572" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M22 21.6l1.7 4.1 4.1 1.7-4.1 1.7-1.7 4.1-1.7-4.1-4.1-1.7 4.1-1.7z" fill="#FFFFFF"/>
+  <text x="52" y="27" fill="#122544" font-size="19" font-weight="800" font-family="'Noto Sans KR','Malgun Gothic',sans-serif">나눔철거</text>
+</svg>
