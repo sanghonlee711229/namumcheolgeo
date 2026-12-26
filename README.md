@@ -3,9 +3,9 @@
 상가 철거 · 원상복구 · 업종별 인테리어 · 희망리턴패키지 지원금 안내를 담은 정적 웹사이트입니다.
 순수 HTML/CSS/JS로만 만들어져 GitHub Pages 등 어디에나 폴더째 올리면 그대로 동작합니다.
 
-- **라이브 미리보기 (GitHub Pages)**: https://sanghonlee711229.github.io/namumcheolgeo/
-- 저장소: https://github.com/sanghonlee711229/namumcheolgeo (`main`·`gh-pages` 두 브랜치 동일 내용, Pages는 `gh-pages` 루트에서 빌드). 저장소 이름이 `namumcheolgeo`(오타)로 생성되어 그대로 사용하며, 도메인 연결 시에는 저장소 이름과 무관하게 `nanumcheolgeo.co.kr`로 서비스됩니다.
-- `CNAME`(nanumcheolgeo.co.kr)은 아직 넣지 않았습니다. 도메인 연결은 사용자 최종 확인 후 진행합니다.
+- **라이브 사이트**: https://nanumcheolgeo.co.kr/ (GitHub Pages 커스텀 도메인 연결 완료, 2026-12-26)
+- 저장소: https://github.com/sanghonlee711229/namumcheolgeo (`main`·`gh-pages` 두 브랜치 동일 내용, Pages는 `gh-pages` 루트에서 빌드). 저장소 이름이 `namumcheolgeo`(오타)로 생성되어 그대로 사용하며, 도메인은 저장소 이름과 무관하게 `nanumcheolgeo.co.kr`로 서비스됩니다. GitHub Pages 기본 주소(`https://sanghonlee711229.github.io/namumcheolgeo/`)는 커스텀 도메인으로 리디렉트됩니다.
+- `CNAME`(nanumcheolgeo.co.kr) 추가 완료. DNS는 가비아에서 A 4개(`185.199.108~111.153`) + `www` CNAME(`sanghonlee711229.github.io`)로 연결되어 있습니다.
 
 ## 폴더 구성
 
@@ -22,7 +22,7 @@
 | `assets/images/case-*-before.jpg`, `case-*-after.jpg` | 실제 시공 전 / 후 사진 6장 (기존 nanumcheolgeo.co.kr 사진 회수) |
 | `assets/images/*.svg` | 공지·지원금 게시글용 플레이스홀더 이미지 |
 | `assets/og-image.png` | OpenGraph · Twitter 대표 이미지 (1200×630) |
-| `sitemap.xml`, `robots.txt` | 검색엔진 등록용 (현재 미리보기 기준 URL) |
+| `sitemap.xml`, `robots.txt` | 검색엔진 등록용 (`https://nanumcheolgeo.co.kr` 기준 URL) |
 | `.nojekyll` | GitHub Pages에서 Jekyll 처리 없이 그대로 배포 |
 
 ### 시공 사례 사진 (기존 사이트에서 회수)
@@ -63,11 +63,10 @@
   실패 시 전화 `010-2368-6857`·문자 폴백 안내를 표시합니다. 스크립트가 없는 환경에서는 기본 POST로 전송됩니다.
   (스팸 방지용 `_gotcha` 허니팟 필드 포함)
 - **티스토리 블로그**: 메인 `#blog` 섹션의 가이드 카드 3개와 `블로그 전체 글 보기` 버튼을 블로그 주소·최신 글로 교체합니다.
-- **도메인(nanumcheolgeo.co.kr) 연결 시**:
-  1. 저장소에 `CNAME` 파일(`nanumcheolgeo.co.kr`)을 추가하고 DNS를 GitHub Pages로 연결합니다.
-  2. 미리보기 기준으로 넣어 둔 `https://sanghonlee711229.github.io/namumcheolgeo` 주소를 `https://nanumcheolgeo.co.kr`로 일괄 치환합니다.
-     (대상: 5개 HTML의 canonical·og:url·og:image·twitter:image·JSON-LD, `sitemap.xml`, `robots.txt`)
-  3. `main`·`gh-pages`에 반영 후 GitHub Pages가 `built` 되는지 확인합니다.
+- **도메인(nanumcheolgeo.co.kr) 연결 — 완료 (2026-12-26)**:
+  1. 저장소에 `CNAME` 파일(`nanumcheolgeo.co.kr`)을 추가하고 DNS를 GitHub Pages로 연결했습니다.
+  2. 5개 HTML의 canonical·og:url·og:image·twitter:image·JSON-LD, `sitemap.xml`, `robots.txt`의 주소를 `https://nanumcheolgeo.co.kr`로 일괄 치환했습니다.
+  3. `main`·`gh-pages`에 반영했고 GitHub Pages `cname`이 `nanumcheolgeo.co.kr`로 잡힙니다.
 
 ## 검색엔진 등록 (배포 후 할 일)
 
