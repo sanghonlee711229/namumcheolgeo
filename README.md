@@ -21,7 +21,8 @@
 | `assets/app.js` | 메뉴 토글, 게시판 렌더링·필터·모달(전/후 비교 포함), 상담 폼 Formspree 전송 |
 | `assets/images/case-*-before.jpg`, `case-*-after.jpg` | 실제 시공 전 / 후 사진 6장 (기존 nanumcheolgeo.co.kr 사진 회수) |
 | `assets/images/*.svg` | 공지·지원금 게시글용 플레이스홀더 이미지 |
-| `assets/og-image.png` | OpenGraph · Twitter 대표 이미지 (1200×630) |
+| `assets/og-image.png` | OpenGraph · Twitter 대표 이미지 (1200×630, 확정 로고 반영) |
+| `assets/logo.svg`, `assets/logo-mark.svg`, `assets/logo-mark-light.svg`, `assets/favicon.svg` | 확정 로고(심플 B · ㄱ·ㄴ 공간 프레임, 2026-12-29) — 가로 조합 로고 · 심볼(컬러/다크배경용) · 파비콘 |
 | `sitemap.xml`, `robots.txt` | 검색엔진 등록용 (`https://nanumcheolgeo.co.kr` 기준 URL) |
 | `.nojekyll` | GitHub Pages에서 Jekyll 처리 없이 그대로 배포 |
 
